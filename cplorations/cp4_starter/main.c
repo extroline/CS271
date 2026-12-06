@@ -6,11 +6,14 @@
  * 
  ****************************************/
 #include "parser.h"
+#include "error.h"
+#define MAX_INSTRUCTION_COUNT 30000
 
 int main(int argc, const char *argv[])
 {		
 
-	if(argc<1 && argc > 1 )
+
+	if(argc !=2 )
 	{
 		printf("Usage: %s [filename]\n", argv[0]);
 		exit(EXIT_FAILURE);
@@ -21,9 +24,13 @@ int main(int argc, const char *argv[])
 		perror("Unable to open file!");
 		exit(EXIT_FAILURE);
 	}
-	parse(fin);
-	fclose(fin);
+	instruction *instructions = malloc(MAX_INSTRUCTION_COUNT * sizeof(instruction));
+    int num_instructions = parse(fin, instructions);
 
+    fclose(fin);
+    free(instructions);
+
+    return 0;
 			
 }
 
